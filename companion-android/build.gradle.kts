@@ -8,7 +8,7 @@ plugins {
 val companionWebDirectory = layout.projectDirectory.dir("../companion-web")
 val companionWebDist = companionWebDirectory.dir("dist")
 val generatedWebAssets = layout.buildDirectory.dir("generated/dualdexWebAssets")
-val buildCompanionWeb by tasks.registering(Exec::class) {
+val buildCompanionWeb = tasks.register<Exec>("buildCompanionWeb") {
     workingDir(companionWebDirectory)
     commandLine(if (System.getProperty("os.name").startsWith("Windows")) "npm.cmd" else "npm", "run", "build")
     inputs.files(
@@ -24,7 +24,7 @@ val buildCompanionWeb by tasks.registering(Exec::class) {
     outputs.dir(companionWebDist)
 }
 
-val packageCompanionWeb by tasks.registering(Sync::class) {
+val packageCompanionWeb = tasks.register<Sync>("packageCompanionWeb") {
     dependsOn(buildCompanionWeb)
     from(companionWebDist)
     into(generatedWebAssets.map { it.dir("dualdex-web") })

@@ -29,7 +29,7 @@ val codecGoldenSources = fileTree(rootDir) { include(codecGoldenSourcePaths) }
 val codecGoldenHead = providers.exec {
     commandLine("git", "-C", rootDir.absolutePath, "rev-parse", "HEAD")
 }.standardOutput.asText.map { it.trim() }
-val prepareCodecGoldenSources by tasks.registering(Copy::class) {
+val prepareCodecGoldenSources = tasks.register<Copy>("prepareCodecGoldenSources") {
     from(rootDir) { include(codecGoldenSourcePaths) }
     into(layout.buildDirectory.dir("generated/codec-golden-sources"))
     inputs.property("repositoryHead", codecGoldenHead)
