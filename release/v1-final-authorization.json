@@ -1,11 +1,11 @@
 {
   "schema": 2,
-  "versionName": "1.2.5",
-  "sourceCandidateTag": "v1.2.5-rc.1",
-  "sourceCandidateCommit": "b89c525854938f3daf47d850deb6d0c39083d3bf",
-  "sourceCandidateTree": "de65f6b08108ce521f0da253ac1c827d5e16e23b",
-  "candidateProvenanceSha256": "285D05CA32A7E3577DF8F72742099311754557462F097F185E96C159ADE99782",
-  "githubSignedCandidateSha256": "EA8C2C6523EBCEB9BF9987EDE9AE444F831674979C9DDBC66B2F0CA653A7A8D7",
+  "versionName": "1.2.6",
+  "sourceCandidateTag": "v1.2.6-rc.1",
+  "sourceCandidateCommit": "647ab2d8d110adc2e71f0c9db2acf600e565c5a6",
+  "sourceCandidateTree": "f48ccbb73fd505a64ef6e379be640ce6cc5252f0",
+  "candidateProvenanceSha256": "081EA6AD6931D30FCD6EBE4B6C223DF582B673CE1C0976A9841FBC8463E68561",
+  "githubSignedCandidateSha256": "78D433BD52699FEE6AA6239105EB0F47464B9F1DDDCBD6387694F1B88F8AC264",
   "validatedSignerSha256": "C5A02CECB47CDA41B618817EA684CBB6CCFDCC17A3E7D8243448175C8E3B2FBA",
   "validationMode": "automated-passive-catalog",
   "userAuthorizedAutomatedPromotion": true,
@@ -17,5 +17,5 @@
   "releaseCiValidated": true,
   "avdValidated": false,
   "thorValidated": false,
-  "authorizedDate": "2026-11-22"
+  "authorizedDate": "2026-12-07"
 }

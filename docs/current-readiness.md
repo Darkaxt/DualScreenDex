@@ -4,11 +4,17 @@ This is the canonical reviewer entry point for DualDex release readiness.
 
 ## Active marker
 
-- **Latest public stable:** [`v1.2.5`](https://github.com/Darkaxt/DualScreenDex/releases/tag/v1.2.5), published November 22, 2026.
-- **Prepared next release:** `v1.2.6` (candidate `v1.2.6-rc.1`), qualified by [bounded requalification](reports/corpus/2026-12-07-release-1.2.6-qualification.md) at parser source `e404c367156d34ced96cdf2ad08f028b4f2a0fe3` (parser revision 145) over the retained v1.2.5 full342 baseline. Signing and promotion follow the protected workflows.
+- **Latest public stable:** [`v1.2.6`](https://github.com/Darkaxt/DualScreenDex/releases/tag/v1.2.6), published December 7, 2026.
+- **Prepared next release:** `v1.2.6` preparation is complete: this marker now identifies the published stable, not a pending release. No additional release is scheduled.
 - **Machine-readable readiness marker:** [`release/v1-ready.json`](../release/v1-ready.json), source-bound build/signing readiness, not stable-promotion acceptance.
-- **Current state:** stable v1.2.5 remains the public release until 1.2.6 is promoted and independently verified. No physical-device, signed-APK execution or all-ROM 100% acceptance is claimed.
-- **Current qualification:** [1.2.6 bounded qualification](reports/corpus/2026-12-07-release-1.2.6-qualification.md): 18 inputs (9 affected, 9 controls) at `e404c367`, 16 selected / 2 unmatched, 0 errors, originals unchanged; nine hacks newly selected, nine controls section-identical, 0 lost maps or changed prior map assets. Baseline: [B4 release corpus run](reports/corpus/2026-11-22-b4-release-corpus.md) at `1e8777ee5cbdac1a224134e4d9609a4ee135639a`. Parser cache 145 rejects 144; SQLite 2 unchanged.
+- **Current state:** stable v1.2.6 is published from the verified RC1 source through the protected final workflow. No physical-device, signed-APK execution or all-ROM 100% acceptance is claimed.
+- **Current qualification:** [1.2.6 bounded qualification](reports/corpus/2026-12-07-release-1.2.6-qualification.md): 18 inputs (9 affected, 9 controls) at `e404c367156d34ced96cdf2ad08f028b4f2a0fe3`, 16 selected / 2 unmatched, 0 errors, originals unchanged; nine hacks newly selected, nine controls section-identical, 0 lost maps or changed prior map assets. Baseline: [B4 release corpus run](reports/corpus/2026-11-22-b4-release-corpus.md) at `1e8777ee5cbdac1a224134e4d9609a4ee135639a`. Parser cache 145 rejects 144; SQLite 2 unchanged.
+
+## Released 1.2.6 header and language-block batch
+
+[Signed RC1](https://github.com/Darkaxt/DualScreenDex/releases/tag/v1.2.6-rc.1), source `647ab2d8d110adc2e71f0c9db2acf600e565c5a6`, passed [protected release 47936096596](https://github.com/Darkaxt/DualScreenDex/actions/runs/47936096596) on attempt 1, including all 11 packaged tests (DEF-PACKAGED-INDEX-FAILURE-TIMING did not recur and stays tracked). All 68 assets and 67 checksums, provenance, package `com.darkaxt.dualdex` 1.2.6-rc.1 (1020601) and the pinned production signer were independently verified. APK SHA256: `78D433BD52699FEE6AA6239105EB0F47464B9F1DDDCBD6387694F1B88F8AC264`. [Protected promotion 47938324384](https://github.com/Darkaxt/DualScreenDex/actions/runs/47938324384) made the same release public without changing any asset ID or digest.
+
+[Candidate acceptance](reports/candidate-promotions/v1.2.6-rc.1.json) uses the existing automated passive-catalog route. Five saved catalogs of newly selected hacks (Septo Conquest, Order & Chaos Remastered, Let's Go Pikachu, Harvestcraft and Recharged Emerald) were reopened by the actual reader, runtime and API and rendered in Chromium with web assets byte-identical to the signed APK; a Local-map PNG was decoded in the browser for each. Non-gameplay app changes since 1.2.5 (the companion-android library module with its DualPlay host entry point, Gradle wrapper 9.9.2) are disclosed there; no RetroArch session, memory-reading or save path changed.
 
 ## Released 1.2.5 compatibility batch
 
