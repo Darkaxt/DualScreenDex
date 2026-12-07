@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "versionName": "1.2.5",
+  "versionName": "1.2.6",
   "applicationId": "com.darkaxt.dualdex",
   "stage": 8,
   "status": "ready-for-github-signing",
-  "verifiedDate": "2026-11-22",
+  "verifiedDate": "2026-12-07",
   "openV1LedgerItems": 0,
   "baseFirst50Selected": 50,
   "mapFirst50Available": 26,
@@ -200,5 +200,7 @@
   "v123TruthfulRetroArchSetup": true,
   "v123PackagedAndroidLocalizationAcceptance": true,
   "v125Full342ReleaseQualification": true,
-  "v125Revision144CacheRebuild": true
+  "v125Revision144CacheRebuild": true,
+  "v126BoundedReleaseQualification": true,
+  "v126Revision145CacheRebuild": true
 }

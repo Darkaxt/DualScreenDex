@@ -12,14 +12,14 @@
     "inputCount": 342
   },
   "scopeDecision": {
-    "type": "NONPARSER_REUSE",
-    "attestation": "One fresh full342 qualification (roadmap B4 single release gate) executed against frozen source 1e8777ee with an isolated parser/catalog runtime bound to that commit, unchanged originals (342 hashed and stat-checked before and after) and 310 persisted and reopened catalogs. It supersedes the bounded 1.2.4 Unbound requalification because B1-B3a changed shared parser/catalog paths. Subsequent changes are evidence, readiness, report and release documentation only; parser/catalog/build/corpus-execution source is unchanged. Exact-source hosted packaged Android/localization acceptance run 45022647102 passes all eleven cases. The retained Stage 7/8 closures belong to the historical qaBaselineSourceCommit, not current signing acceptance. No physical-device acceptance is claimed."
+    "type": "BOUNDED_REQUALIFICATION",
+    "attestation": "Retain the released v1.2.5 B4 full342 baseline at its original 1e8777ee source and runtime. Separately qualify 18 inputs (9 affected by the logo-less GBA header fix, the Recharged language-block trim, the B5a expansion type-chart fallback and the B5b disabled-family sampling, plus 9 controls) at parser source e404c367 with parser cache revision 145. A v1.2.5-source runtime on the same 18 inputs reproduces every released B4 row; saved catalogs of all 9 controls are section-identical and all 9 affected inputs only gain. Every changed parser/catalog/build source file is pinned to the qualified commit. No new full-corpus success, live-device or gameplay acceptance is claimed."
   },
   "cacheDecision": {
     "type": "BUMP_REQUIRED",
-    "previousRevision": 140,
-    "revision": 144,
-    "rationale": "B1 (Base64 binary assets, Emerald clock), B2 (Gen II relationships), B3 (placeholder species, PP outlier) and B3a (0x1B8 header, family tie-break, species extents) change persisted catalog content. Parser revision 144 rejects revision 140 caches and rebuilds under unchanged SQLite schema 2; the seeded prior-revision test proves rejection.",
+    "previousRevision": 144,
+    "revision": 145,
+    "rationale": "Header detection now selects five logo-less GBA ROMs, Recharged species domains shrink to one language block and the B5 expansion fixes select Light and Shadow and Lazarus, changing persisted catalog content. Parser revision 145 rejects revision 144 caches and rebuilds under unchanged SQLite schema 2; the seeded prior-revision test proves rejection.",
     "seededRegressionTest": "catalog-store/src/test/kotlin/com/darkaxt/dualdex/catalog/CatalogStoreTest.kt"
   },
   "artifacts": [
@@ -43,5 +43,132 @@
       "path": "docs/reports/qa-hardening/stage-08-closure.json",
       "sha256": "18456a8fc27eb1442786ccd311acc4081633d4c3d2c6b4a28164f2d17d431c78"
     }
-  ]
+  ],
+  "boundedQualification": {
+    "schemaVersion": 1,
+    "sourceCommit": "e404c367156d34ced96cdf2ad08f028b4f2a0fe3",
+    "generator": {
+      "name": "parser-cli",
+      "schemaVersion": 16,
+      "sha256": "20fd0c9232d07b06a6a9dc61d62ad60b5ffc51505a14fa86fdc8cbcc44425f5f"
+    },
+    "corpus": {
+      "schemaVersion": 2,
+      "inputCount": 18,
+      "uniqueRomIdentityCount": 18,
+      "inputDigestSha256": "f2c7d5626a636bb2fbc2673832e04e8f5df7d09469e72fe333b347379c25bb58"
+    },
+    "summary": {
+      "schemaVersion": 2,
+      "sourceCommit": "e404c367156d34ced96cdf2ad08f028b4f2a0fe3",
+      "generator": {
+        "name": "parser-cli",
+        "schemaVersion": 16,
+        "sha256": "20fd0c9232d07b06a6a9dc61d62ad60b5ffc51505a14fa86fdc8cbcc44425f5f"
+      },
+      "rawReportSha256": "17122f4a6d094fd94c148820c2fa047c73b9dacf2de5e40967239e65e9f2930b",
+      "corpusInputDigestSha256": "f2c7d5626a636bb2fbc2673832e04e8f5df7d09469e72fe333b347379c25bb58",
+      "inputCount": 18,
+      "uniqueRomIdentities": 18,
+      "outcomes": {
+        "selected": 16,
+        "ambiguous": 0,
+        "noFamilyMatch": 2,
+        "total": 18,
+        "errors": 0
+      },
+      "dataCompatibility": {
+        "complete": 0,
+        "partial": 18,
+        "unresolved": 0,
+        "total": 18,
+        "errors": 0
+      },
+      "catalogs": {
+        "materialized": 16,
+        "persisted": 16,
+        "catalogErrors": 0,
+        "persistenceErrors": 0
+      },
+      "privacy": {
+        "containsRomIdentity": false,
+        "containsRomName": false,
+        "containsSourcePath": false,
+        "containsRomBytes": false
+      }
+    },
+    "executionReceipt": {
+      "schemaVersion": 1,
+      "sourceCommit": "e404c367156d34ced96cdf2ad08f028b4f2a0fe3",
+      "generator": {
+        "name": "parser-cli",
+        "schemaVersion": 16,
+        "sha256": "20fd0c9232d07b06a6a9dc61d62ad60b5ffc51505a14fa86fdc8cbcc44425f5f"
+      },
+      "rawReportSha256": "17122f4a6d094fd94c148820c2fa047c73b9dacf2de5e40967239e65e9f2930b",
+      "inputCount": 18
+    },
+    "reviewedSourcePaths": [
+      {
+        "path": "app/build.gradle.kts",
+        "sha256": "29e62635471201eb7918cfb4574aad9d8901541ce569274fd48eb59a1926a458"
+      },
+      {
+        "path": "build.gradle.kts",
+        "sha256": "30f26b50f260bde1c456d61ac9fc9ef812e7729280d0e685ef6cd7963fdbad72"
+      },
+      {
+        "path": "catalog-store/src/main/kotlin/com/darkaxt/dualdex/catalog/CatalogSchema.kt",
+        "sha256": "e4f7cc3cc9f5d931ebccabd38905b20ebb06e5eafd3c7a7473a10dcc1fc6015b"
+      },
+      {
+        "path": "companion-android/build.gradle.kts",
+        "sha256": "95d64e0c7401dfae46fd79ed294ee1726b061d5e4a382f7603ad4c33d72a8125"
+      },
+      {
+        "path": "gradle/libs.versions.toml",
+        "sha256": "fc166cd4f28a33b39485a62e1a42394fad229958383a0f1d34550db5030b69f4"
+      },
+      {
+        "path": "gradle/wrapper/gradle-wrapper.properties",
+        "sha256": "81ddf932e01da1782e1641561628b2a8a56b4e21d294631b7c58f06c4bd3de1e"
+      },
+      {
+        "path": "parser-core/build.gradle.kts",
+        "sha256": "cd76cbf2256faf98dc24be84b1218eb98ac0bf66d906cb1be16e65f597bead1a"
+      },
+      {
+        "path": "parser-core/src/main/kotlin/com/enrpau/dualscreendex/parser/detect/RomHeader.kt",
+        "sha256": "09aa37f1a28acdc1437d0e8fdcfc414016e71a9a9011c03988f123593eca041d"
+      },
+      {
+        "path": "parser-core/src/main/kotlin/com/enrpau/dualscreendex/parser/family/CoreDatasetsStrategy.kt",
+        "sha256": "25dda67cea3f04c3c188b7f2dfda5c8cc26adac8dbe9c987551ed3737bc5c0c0"
+      },
+      {
+        "path": "parser-core/src/main/kotlin/com/enrpau/dualscreendex/parser/parse/Gen3LanguageBlockNameExtent.kt",
+        "sha256": "6c7b32d6a930deaf8c747265b6622bee0f0151d82f8b20056e6d16a480e3e89a"
+      },
+      {
+        "path": "parser-core/src/main/kotlin/com/enrpau/dualscreendex/parser/parse/PokeemeraldExpansionResolver.kt",
+        "sha256": "fba1ca47b25b52a6face5e7ab4f92ee5145e2dc1b4bd40b9222be79ec68289c2"
+      },
+      {
+        "path": "settings.gradle.kts",
+        "sha256": "59e582c7ad884b5937e7b178d363b0e00e1e0f3899ae686415b79664b54e9090"
+      }
+    ],
+    "comparison": {
+      "status": "ACCEPTED",
+      "baselineRawReportSha256": "7639a1b551947a3570a1edeea1276efbc50027baaa59037bdf9dd0a0c319b761",
+      "qualifiedRawReportSha256": "17122f4a6d094fd94c148820c2fa047c73b9dacf2de5e40967239e65e9f2930b",
+      "catalogs": 16,
+      "referenceErrors": 0,
+      "lostMaps": 0,
+      "changedPriorPixels": 0,
+      "unresolvedCandidates": 0,
+      "auditSha256": "396b2bac2926ceef2b194e9fc73615ccf87436a3e884b1782ed528b1a0d50121",
+      "adjudicationSha256": "51a1b67c4c613799171492119227a2bd3976861cdf8f1b25a827064a177ba9cd"
+    }
+  }
 }

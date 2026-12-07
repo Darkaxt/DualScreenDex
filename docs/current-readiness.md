@@ -5,10 +5,10 @@ This is the canonical reviewer entry point for DualDex release readiness.
 ## Active marker
 
 - **Latest public stable:** [`v1.2.5`](https://github.com/Darkaxt/DualScreenDex/releases/tag/v1.2.5), published November 22, 2026.
-- **Prepared next release:** `v1.2.5` preparation is complete: this marker now identifies the published stable, not a pending release. No additional release is scheduled.
+- **Prepared next release:** `v1.2.6` (candidate `v1.2.6-rc.1`), qualified by [bounded requalification](reports/corpus/2026-12-07-release-1.2.6-qualification.md) at parser source `e404c367156d34ced96cdf2ad08f028b4f2a0fe3` (parser revision 145) over the retained v1.2.5 full342 baseline. Signing and promotion follow the protected workflows.
 - **Machine-readable readiness marker:** [`release/v1-ready.json`](../release/v1-ready.json), source-bound build/signing readiness, not stable-promotion acceptance.
-- **Current state:** stable v1.2.5 is published from the verified RC1 source through the protected final workflow. No physical-device, signed-APK execution or all-ROM 100% acceptance is claimed.
-- **Current qualification:** [B4 release corpus run](reports/corpus/2026-11-22-b4-release-corpus.md): one fresh full342 run at `1e8777ee5cbdac1a224134e4d9609a4ee135639a`, 310 selected / 0 ambiguous / 32 unmatched, 0 errors, 18 ROMs improved, 0 regressions, mean 79.911% → 81.513%, languages 295 resolved / 15 unknown, originals unchanged. Parser cache 144 rejects 140; SQLite 2 unchanged.
+- **Current state:** stable v1.2.5 remains the public release until 1.2.6 is promoted and independently verified. No physical-device, signed-APK execution or all-ROM 100% acceptance is claimed.
+- **Current qualification:** [1.2.6 bounded qualification](reports/corpus/2026-12-07-release-1.2.6-qualification.md): 18 inputs (9 affected, 9 controls) at `e404c367`, 16 selected / 2 unmatched, 0 errors, originals unchanged; nine hacks newly selected, nine controls section-identical, 0 lost maps or changed prior map assets. Baseline: [B4 release corpus run](reports/corpus/2026-11-22-b4-release-corpus.md) at `1e8777ee5cbdac1a224134e4d9609a4ee135639a`. Parser cache 145 rejects 144; SQLite 2 unchanged.
 
 ## Released 1.2.5 compatibility batch
 
