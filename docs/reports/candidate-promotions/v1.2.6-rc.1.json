@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "candidateTag": "v1.2.6-rc.1",
+  "apkSha256": "78D433BD52699FEE6AA6239105EB0F47464B9F1DDDCBD6387694F1B88F8AC264",
+  "sourceCommit": "647ab2d8d110adc2e71f0c9db2acf600e565c5a6",
+  "validationMode": "automated-passive-catalog",
+  "automatedValidationWorkflowRunUrl": "https://github.com/Darkaxt/DualScreenDex/actions/runs/47936016636",
+  "userAuthorizedAutomatedPromotion": true,
+  "gameplayRuntimeChanged": false,
+  "catalogPersistenceValidated": true,
+  "runtimeApiValidated": true,
+  "webPresentationValidated": true,
+  "releaseCiValidated": true,
+  "authorizationBasis": "User authorized publishing the 1.2.6 release once the logo-less GBA header fix and the Recharged language-block trim were integrated (2026-12-07), under the standing parser-only passive-catalog release route (no physical-device gate); not the v1.2.3 device waiver.",
+  "evidenceScope": "Five saved 1.2.6 bounded-qualification SQLite catalogs (all newly selected inputs) reopened by the actual reader, runtime and HTTP server; packaged-identical web assets exercised in Chromium. Expected no-game/undiscovered Pokedex state reviewed; map PNGs decoded through the browser for all five controls. No populated gameplay, Local-map navigation, signed-APK execution or physical-device acceptance claim.",
+  "appChangeDisclosure": "Non-gameplay app changes since v1.2.5: the Android companion moved into a companion-android library module with a DualDexCompanionHost/HostSession entry point for the DualPlay host (PR #37), and the Gradle wrapper moved to 9.9.2. The release-run packaged acceptance exercised bootstrap, index failure/recovery and cache reopen (11/11 on attempt 1; DEF-PACKAGED-INDEX-FAILURE-TIMING did not recur but stays tracked). No RetroArch session, memory-reading or save path changed.",
+  "privateProofSha256": "213360DBB01704B216AA22159AD74799EC207C867DA4E0D1891E1EACC4C22D4C",
+  "screenshotReviewSha256": "D66DF8592E0136B0AAC7016DE1228C2872E48CA2123AEBB69D587195DF464EDC",
+  "packagedAndroidWorkflowRunUrl": "https://github.com/Darkaxt/DualScreenDex/actions/runs/47936096596",
+  "packagedAndroidJunit": {
+    "tests": 11,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "hostedScreenshotAcceptance": false,
+  "hostedScreenshotLimit": "Hosted screenshots are timing-dependent diagnostic captures on a disposable API35 emulator; all functional assertions passed. They are not populated gameplay or clean visual acceptance.",
+  "presentationAcceptanceBasis": "Five exact saved 1.2.6 qualification catalogs (all newly selected, all with Local maps decoded in the browser) reopened by the actual reader/runtime/API and rendered in Chromium with web assets byte-identical to the signed APK, under the existing automated-passive-catalog policy.",
+  "controls": [
+    {
+      "romSha256": "6348ca6218cdfa814a9f71d0e7ceb99b9b881a78fdd42079a44cc3766be7d494",
+      "catalogPersistenceValidated": true,
+      "runtimeApiValidated": true,
+      "webPresentationValidated": true,
+      "localMapCount": 425,
+      "screenshotSha256": "343d6908946f1c2ea9290ef924f93cd7712e321b2a417d6fd010e42c812847a7",
+      "mapPngSha256": "e0721c8f26fc2dd5c618f424df39affece81e95adaf909414de776f0251ef9db"
+    },
+    {
+      "romSha256": "1e1180b8dd30485064c0ec956fefa3c7c318378a66439e595eb4e59a5c314887",
+      "catalogPersistenceValidated": true,
+      "runtimeApiValidated": true,
+      "webPresentationValidated": true,
+      "localMapCount": 9,
+      "screenshotSha256": "913455f6f27b52e093ad39535b22b540916264a94324bd090cbe6959ee685e90",
+      "mapPngSha256": "805dad612902916da0bda1c4273e860c730c2a16adc1976d7ee0ee0cbfcfed6e"
+    },
+    {
+      "romSha256": "e7360e78bc4399942f6d409d1816d3c0d377236844f380b600a7e145ae3ee289",
+      "catalogPersistenceValidated": true,
+      "runtimeApiValidated": true,
+      "webPresentationValidated": true,
+      "localMapCount": 66,
+      "screenshotSha256": "5ba7f6cc9b6ea9fc550ac78247f050093104d1448e0cfaace3306959049f961b",
+      "mapPngSha256": "7215fe02862e02a39d5e5fc1aff2696b82ba10e73a99018fe1b216989f20bac9"
+    },
+    {
+      "romSha256": "07dcceb75eee8c911b1333479e432e4724e3b52a91eb3725606954308a536d16",
+      "catalogPersistenceValidated": true,
+      "runtimeApiValidated": true,
+      "webPresentationValidated": true,
+      "localMapCount": 112,
+      "screenshotSha256": "c7a1e4ce77a397be3dbfdbce1c2b07b4866f88b6750e3e33133863fe4f01dfb7",
+      "mapPngSha256": "1961f5b949c6f635c78570b83d83eccce78dab6861440de699042c229a79b31e"
+    },
+    {
+      "romSha256": "15df05788ca9502fd4f8d92749157969d2a52dd0c07fa08bb6c0fc08291b61b9",
+      "catalogPersistenceValidated": true,
+      "runtimeApiValidated": true,
+      "webPresentationValidated": true,
+      "localMapCount": 518,
+      "screenshotSha256": "d8363ffb2f9c477e237d2685b062d2fac1ddb90de14235686fc3e5da4822186b",
+      "mapPngSha256": "49ff0ed05ea41977c250738d501f413544b71fba325b507c9a405c09eb4a1338"
+    }
+  ]
+}
