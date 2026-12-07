@@ -46,6 +46,44 @@ class RomHeaderTest {
     }
 
     @Test
+    fun detectsChecksumValidGbaHeaderWhoseLogoWasOverwritten() {
+        val bytes = logoLessGbaHeader()
+
+        val header = RomHeaderReader.read(RomImage(bytes))
+
+        assertEquals(Platform.GBA, header.platform)
+        assertEquals("POKEMON FIRE", header.title)
+        assertEquals("BPRE", header.gameCode)
+    }
+
+    @Test
+    fun logoLessGbaHeaderNeedsAValidComplementChecksum() {
+        val bytes = logoLessGbaHeader()
+        bytes[0xBD] = (bytes[0xBD].toInt() xor 0x01).toByte()
+
+        assertEquals(Platform.UNKNOWN, RomHeaderReader.read(RomImage(bytes)).platform)
+    }
+
+    @Test
+    fun logoLessGbaHeaderNeedsTheFixedByteAndAnArmEntryBranch() {
+        val noFixedByte = logoLessGbaHeader().also { it[0xB2] = 0x00 }
+        updateGbaComplementChecksum(noFixedByte)
+        val noBranch = logoLessGbaHeader().also { it[0x03] = 0x00 }
+
+        assertEquals(Platform.UNKNOWN, RomHeaderReader.read(RomImage(noFixedByte)).platform)
+        assertEquals(Platform.UNKNOWN, RomHeaderReader.read(RomImage(noBranch)).platform)
+    }
+
+    @Test
+    fun gameBoyLogoVetoesALogoLessGbaHeader() {
+        val bytes = logoLessGbaHeader().copyOf(0x150)
+        putGbLogo(bytes)
+        "POKEMON RED".toByteArray().copyInto(bytes, 0x134)
+
+        assertEquals(Platform.GB, RomHeaderReader.read(RomImage(bytes)).platform)
+    }
+
+    @Test
     fun detectsGbcHeader() {
         val bytes = ByteArray(0x150)
         "POKEMON_GLD".toByteArray().copyInto(bytes, 0x134)
@@ -127,6 +165,25 @@ class RomHeaderTest {
     private fun updateGbHeaderChecksum(bytes: ByteArray) {
         bytes[0x14D] = bytes.sliceArray(0x134 until 0x14D)
             .fold(0) { checksum, value -> checksum - (value.toInt() and 0xFF) - 1 }
+            .toByte()
+    }
+
+    private fun logoLessGbaHeader(): ByteArray {
+        val bytes = ByteArray(0xC0)
+        bytes[0x00] = 0x7F
+        bytes[0x03] = 0xEA.toByte()
+        byteArrayOf(0x24, 0xFF.toByte(), 0x00, 0x51).copyInto(bytes, 0x04)
+        "POKEMON FIRE".toByteArray().copyInto(bytes, 0xA0)
+        "BPRE".toByteArray().copyInto(bytes, 0xAC)
+        "01".toByteArray().copyInto(bytes, 0xB0)
+        bytes[0xB2] = 0x96.toByte()
+        updateGbaComplementChecksum(bytes)
+        return bytes
+    }
+
+    private fun updateGbaComplementChecksum(bytes: ByteArray) {
+        bytes[0xBD] = bytes.sliceArray(0xA0 until 0xBD)
+            .fold(-0x19) { checksum, value -> checksum - (value.toInt() and 0xFF) }
             .toByte()
     }
 

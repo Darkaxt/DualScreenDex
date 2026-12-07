@@ -6,7 +6,7 @@ import com.enrpau.dualscreendex.parser.model.RomHeader
 
 object RomHeaderReader {
     fun read(rom: RomImage): RomHeader {
-        if (rom.size >= 0xC0 && hasGbaLogoArea(rom)) {
+        if (rom.size >= 0xC0 && (hasGbaLogoArea(rom) || hasValidatedGbaHeaderWithoutLogo(rom))) {
             val rawTitle = rom.slice(0xA0, 12)
             val rawGameCode = rom.slice(0xAC, 4)
             val title = ascii(rawTitle)
@@ -52,6 +52,20 @@ object RomHeaderReader {
 
     private fun hasGbaLogoArea(rom: RomImage): Boolean = rom.slice(0x04, GBA_LOGO_PREFIX.size)
         .contentEquals(GBA_LOGO_PREFIX)
+
+    /**
+     * Some hacks overwrite the Nintendo logo at 0x04; emulators skip the BIOS logo check, so they still run.
+     * Without the logo, the header must prove itself: an always-taken ARM branch at the entry point, the fixed
+     * 0x96 byte at 0xB2 and a matching header complement checksum at 0xBD. A Game Boy logo at 0x104 vetoes it.
+     */
+    private fun hasValidatedGbaHeaderWithoutLogo(rom: RomImage): Boolean {
+        if (rom.u8(0x03) != 0xEA || rom.u8(0xB2) != 0x96) return false
+        if (rom.size >= 0x104 + GB_LOGO.size && rom.slice(0x104, GB_LOGO.size).contentEquals(GB_LOGO)) return false
+        val checksum = rom.slice(0xA0, 0x1D)
+            .fold(-0x19) { value, byte -> value - (byte.toInt() and 0xFF) }
+            .and(0xFF)
+        return checksum == rom.u8(0xBD)
+    }
 
     private fun hasValidatedBlankGbTitle(rom: RomImage): Boolean {
         if (!rom.slice(0x104, GB_LOGO.size).contentEquals(GB_LOGO)) return false
