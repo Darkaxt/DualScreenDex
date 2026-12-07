@@ -4,6 +4,7 @@ import com.enrpau.dualscreendex.parser.analysis.RomAnalysisSession
 import com.enrpau.dualscreendex.parser.dataset.core.basestats.ResolvedBaseStatsLayout
 import com.enrpau.dualscreendex.parser.model.Gen3CompiledCanonicalSpeciesMetadata
 import com.enrpau.dualscreendex.parser.parse.Gen3CompiledPackedMoveResolver
+import com.enrpau.dualscreendex.parser.parse.Gen3LanguageBlockNameExtent
 import com.enrpau.dualscreendex.parser.parse.Gen3CompiledWideMoveOutcome
 import com.enrpau.dualscreendex.parser.catalog.Gen1DetachedSpeciesResolver
 import com.enrpau.dualscreendex.parser.io.RomImage
@@ -512,10 +513,11 @@ internal class CoreDatasetsStrategy : FamilyProbePhaseStrategy {
             minimumCount = 300,
             maximumCount = 2048,
         )
-        return boundaryCount
+        val count = boundaryCount
             ?: TableValidators.inferFixedNameCount(rom, layout.offset, layout.recordSize, codec, 300, 2048)
             ?: profile?.internalSpeciesCount
             ?: layout.count
+        return Gen3LanguageBlockNameExtent.period(rom, layout, count, tables.baseStats) ?: count
     }
 
     private fun TableLayout.toMoveDetailsTableLayout(): MoveDetailsTableLayout? {
